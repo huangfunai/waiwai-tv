@@ -1,0 +1,33 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+.env*.local
+*.tsbuildinfo
+vitest-results.json
+*.log
+data/
+
+# AI 工具产物（本机会话/缓存数据，不入库）
+.mimosa/
+.zcode/
+.codebuddy/
+generated-images/
+
+# 部署凭据、站长数据与本机生成文件
+deployment.json
+ngrok.yml
+ngrok-authtoken.txt
+sources.json
+*.pid
+*.pem
+*.key
+public-url.txt
+logs/
+downloads/
+tools/
+站长统计-访问说明.txt
+站长统计.url
+public/custom-source.zip

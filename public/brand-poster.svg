@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><radialGradient id="g"><stop stop-color="#292330"/><stop offset="1" stop-color="#151419"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#g)"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZWUxZDUiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2Q5YzllOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I5YjlkYSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI0ODAiIHJ4PSIxNDYiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMjU2IDI1NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM2MzAzZiIgc3Ryb2tlLXdpZHRoPSIzOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMjMgMTY1bDYwIDk1IDU3LTk1TTE4MyAyNjB2OTFNMjc1IDE2NWw1OSA5NSA1OC05NU0zMzQgMjYwdjkxIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0yNDcgMjUzbDM2IDIzLTM2IDIzeiIgZmlsbD0iI2ZmZmFmNSIvPgogIDxjaXJjbGUgY3g9IjM5OSIgY3k9IjExNiIgcj0iMTgiIGZpbGw9IiNmZmZhZjUiLz4KPC9zdmc+Cg==" x="596" y="240" width="88" height="88"/>
+<text x="640" y="386" fill="#f4eeea" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="34" font-weight="500">歪歪TV</text>
+<text x="640" y="424" fill="#b8aebe" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" letter-spacing="4">好故事，慢慢看。</text>
+</svg>
