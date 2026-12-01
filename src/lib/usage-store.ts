@@ -1,12 +1,13 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { normalizeClientIp } from './client-ip';
 
 export type SearchStatus = 'pending' | 'found' | 'empty' | 'incomplete' | 'failed';
 export type UsageInput =
   | { kind: 'search'; term: string; status?: SearchStatus; resultCount?: number; failedSources?: number; sourceCount?: number }
   | { kind: 'view'; title: string; source: string; episode: number };
-export type UsageEvent = UsageInput & { at: number; id?: string };
+export type UsageEvent = UsageInput & { at: number; id?: string; ip?: string };
 export const USAGE_RETENTION_DAYS = 30;
 export const USAGE_MAX_EVENTS = 5000;
 
@@ -14,7 +15,7 @@ function text(value: unknown, max: number): string {
   return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : '';
 }
 
-/** Only explicit anonymous fields may reach disk. Never retain request headers or URLs. */
+/** Client payloads cannot supply IPs. Never retain full request headers or URLs. */
 export function parseUsageInput(value: unknown): UsageInput | null {
   if (!value || typeof value !== 'object') return null;
   const input = value as Record<string, unknown>;
@@ -65,7 +66,8 @@ async function load(file: string): Promise<UsageEvent[]> {
   return data.flatMap(value => {
     const input = parseUsageInput(value);
     const id = typeof value?.id === 'string' && /^[a-f0-9-]{36}$/.test(value.id) ? value.id : undefined;
-    return input && typeof value.at === 'number' ? [{ ...input, at: value.at, ...(id ? { id } : {}) }] : [];
+    const ip = normalizeClientIp(value?.ip);
+    return input && typeof value.at === 'number' ? [{ ...input, at: value.at, ...(id ? { id } : {}), ...(ip ? { ip } : {}) }] : [];
   });
 }
 
@@ -76,15 +78,16 @@ async function save(file: string, events: UsageEvent[]): Promise<void> {
   await rename(temporary, file);
 }
 
-export async function recordUsage(input: UsageInput): Promise<string | undefined> {
+export async function recordUsage(input: UsageInput, clientIp?: string): Promise<string | undefined> {
   const directory = process.env.USAGE_DATA_DIR;
   if (!directory || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PANEL_ENABLED === 'true') return;
   const clean = parseUsageInput(input);
+  const ip = normalizeClientIp(clientIp);
   if (!clean) return;
   return serial(async () => {
     const file = path.join(directory, 'usage.json');
     const id = randomUUID();
-    const events = retainUsage([...(await load(file)), { ...clean, at: Date.now(), id }]);
+    const events = retainUsage([...(await load(file)), { ...clean, at: Date.now(), id, ...(ip ? { ip } : {}) }]);
     await save(file, events);
     return id;
   });

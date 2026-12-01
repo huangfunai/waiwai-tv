@@ -5,7 +5,24 @@ import path from 'node:path';
 import { classifySearch, completeSearchUsage, parseUsageInput, readUsage, recordUsage, retainUsage, USAGE_MAX_EVENTS } from './usage-store';
 
 afterEach(() => vi.unstubAllEnvs());
-describe('anonymous usage storage', () => {
+describe('private usage storage', () => {
+  it('persists only server-provided IPs through updates and retains legacy events', async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'waiwai-usage-ip-'));
+    vi.stubEnv('USAGE_DATA_DIR', directory);
+    vi.stubEnv('ADMIN_PASSWORD', 'test-admin');
+    vi.stubEnv('ADMIN_PANEL_ENABLED', 'false');
+    try {
+      await recordUsage({ kind: 'search', term: '旧记录' });
+      const id = await recordUsage({ kind: 'search', term: '新记录' }, '198.51.100.20');
+      await completeSearchUsage(id, 0, 0, 1);
+      const events = await readUsage();
+      expect(events.find(e => e.id === id)).toMatchObject({ ip: '198.51.100.20', status: 'empty' });
+      expect(events.find(e => e.kind === 'search' && e.term === '旧记录')).not.toHaveProperty('ip');
+      expect(parseUsageInput({ kind: 'search', term: '伪造', ip: '192.0.2.99' })).not.toHaveProperty('ip');
+      await recordUsage({ kind: 'view', title: '测试', source: '源', episode: 1 }, 'not-an-ip');
+      expect((await readUsage()).find(e => e.kind === 'view')).not.toHaveProperty('ip');
+    } finally { await rm(directory, { recursive: true, force: true }); }
+  });
   it('distinguishes missing resources from failed upstream searches', () => {
     expect(classifySearch(0, 0, 8)).toBe('empty');
     expect(classifySearch(0, 2, 8)).toBe('incomplete');

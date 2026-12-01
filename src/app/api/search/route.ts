@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { guardRequest } from '@/lib/api-guard';
 import { completeSearchUsage, recordUsage } from '@/lib/usage-store';
+import { requestClientIp } from '@/lib/client-ip';
 import { cmsRequestHeaders, filterAdultResults, filterRelevantResults, normalizeTitle, parseSearchList } from '@/lib/cms-parser';
 import { fetchUpstream, getCache, setCache } from '@/lib/fetch-utils';
 import { checkUpstreamAllowed } from '@/lib/ssrf';
@@ -247,7 +248,7 @@ export async function POST(req: Request) {
   const isStream = new URL(req.url).searchParams.get('stream') === '1';
   let usageId: string | undefined;
   if (isStream) {
-    try { usageId = await recordUsage({ kind: 'search', term: wd, status: 'pending', sourceCount: sources.length }); } catch { /* Analytics must not interrupt search. */ }
+    try { usageId = await recordUsage({ kind: 'search', term: wd, status: 'pending', sourceCount: sources.length }, requestClientIp(req)); } catch { /* Analytics must not interrupt search. */ }
   }
   const finishUsage = async (payload: SearchResponse) => {
     try { await completeSearchUsage(usageId, payload.list.length, payload.failures?.length ?? 0, sources.length); } catch { /* Preserve the original attempt if storage is unavailable. */ }

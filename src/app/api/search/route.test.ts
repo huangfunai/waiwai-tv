@@ -135,7 +135,7 @@ describe('POST /api/search', () => {
     const body = { wd: '尚未收录的电影', sources: [{ key: 'empty-usage', name: '空源', url: 'https://cms.example.com/empty-usage' }] };
     const response = await POST(makeRequest(body, true));
     await response.text();
-    expect(recordUsage).toHaveBeenCalledWith(expect.objectContaining({ term: body.wd, status: 'pending' }));
+    expect(recordUsage).toHaveBeenCalledWith(expect.objectContaining({ term: body.wd, status: 'pending' }), undefined);
     expect(completeSearchUsage).toHaveBeenCalledWith('search-id', 0, 0, 1);
     const cached = await POST(makeRequest(body, true));
     await cached.text();
