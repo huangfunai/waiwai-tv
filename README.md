@@ -1,6 +1,6 @@
 # 歪歪TV
 
-基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) v2.24.0 定制的在线视频聚合搜索与观看网站，保留上游 AGPL-3.0-or-later 许可证及署名。当前定制版本：`2.24.0-waiwai.9`。
+基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) v2.24.0 定制的在线视频聚合搜索与观看网站，保留上游 AGPL-3.0-or-later 许可证及署名。当前定制版本：`2.24.0-waiwai.10`。
 
 本实例新增雾紫与暖灰主题、品牌图标、按影片类型找片、搜索缓存与并发复用、播放缓冲优化、插播分片过滤和手动画面遮挡。详细修改见 [CUSTOMIZATION.md](CUSTOMIZATION.md)。第三方源的带宽、可用性与广告形式会变化，过滤和缓冲策略无法保证所有源的所有影片均无广告或不卡顿。
 
@@ -16,7 +16,7 @@ npm run dev
 
 打开 `http://localhost:8080`，在设置中添加自己的视频源。生产运行使用 `npm run build` 后执行 `npm start`。本仓库不包含当前站点的密码、签名密钥、ngrok 配置、实际片源清单、访客记录或运行产物；克隆后需要自行配置。
 
-站长管理默认关闭。若需要站长统计，应为播放服务配置独立 `ADMIN_PASSWORD` 和位于公开目录之外的 `USAGE_DATA_DIR`；再启动只监听回环地址的独立管理进程，复用相同配置并设置 `ADMIN_PANEL_ENABLED=true`。公网播放进程保持该开关关闭，隧道只转发播放端口。不要把管理进程暴露到公网。关于页说明统计字段与用途。配置 USAGE_TRUST_PROXY=ngrok 后可记录 IP，仅适用于只监听回环地址、由单层 ngrok 转发的部署。
+站长管理默认关闭。若需要站长统计，应为播放服务配置独立 `ADMIN_PASSWORD` 和位于公开目录之外的 `USAGE_DATA_DIR`；再启动只监听回环地址的独立管理进程，复用相同配置并设置 `ADMIN_PANEL_ENABLED=true`。公网播放进程保持该开关关闭，隧道只转发播放端口。需要远程管理时，在公网播放进程配置 `ADMIN_ACCESS_PATH`（`manage-` 加32位随机十六进制字符），通过这个私人地址登录；网站不显示入口，普通 `/admin` 路径保持关闭。实际入口及密码不得提交到仓库。不要直接暴露本机管理端口。关于页说明统计字段与用途。配置 USAGE_TRUST_PROXY=ngrok 后可记录 IP，仅适用于只监听回环地址、由单层 ngrok 转发的部署。
 
 ```bash
 npm run typecheck

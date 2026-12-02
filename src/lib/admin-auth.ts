@@ -2,8 +2,20 @@ import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 
 export const ADMIN_COOKIE = 'waiwai_admin_session';
-// Enable only in the separate loopback admin process, never in the ngrok target.
-export function adminPanelEnabled(): boolean { return process.env.ADMIN_PANEL_ENABLED === 'true'; }
+export function adminAccessAllowed(segment: string): boolean {
+  const configured = process.env.ADMIN_ACCESS_PATH;
+  return Boolean(process.env.ADMIN_PASSWORD && configured && /^manage-[a-f0-9]{32}$/.test(configured) && segment === configured);
+}
+export function adminPanelEnabled(req?: Request): boolean {
+  if (process.env.ADMIN_PANEL_ENABLED === 'true') return true;
+  if (!req) return false;
+  const parts = new URL(req.url).pathname.split('/');
+  return adminAccessAllowed(parts[1]) && parts[2] === 'api' && parts[3] === 'admin';
+}
+export function adminCookiePath(req: Request): string {
+  const segment = new URL(req.url).pathname.split('/')[1];
+  return adminAccessAllowed(segment) ? `/${segment}/api/admin` : '/api/admin';
+}
 export function adminUnavailable() { return new NextResponse(null, { status: 404, headers: { 'Cache-Control': 'no-store' } }); }
 const TTL = 8 * 60 * 60 * 1000;
 const digest = (value: string) => crypto.createHash('sha256').update(value).digest();

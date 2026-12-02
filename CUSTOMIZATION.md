@@ -2,6 +2,12 @@
 
 基于 LibreSpark/LibreTV v2.24.0，保留上游 AGPL-3.0 许可证。
 
+## 私有远程站长入口（2.24.0-waiwai.10）
+
+新增 ADMIN_ACCESS_PATH（manage- 加32位随机十六进制字符）配置的私有远程入口；页面不放导航链接，不索引、不发送来源地址，必须使用独立 ADMIN_PASSWORD 登录才能读取统计。默认 /admin 和 /api/admin 在公网仍返回404。站长 Cookie 限定在私有入口的管理 API 路径下，HttpOnly、SameSite Strict，HTTPS下启用Secure；登录失败限流使用ngrok追加的IP，普通观看密码不接受。未配置入口或独立密码时远程入口不可用。
+
+此版本取代此前“只能在本机访问”的限制；本机8898入口继续可用。实际入口和密码仅保存在部署配置、站长访问说明及私人快捷方式中，不加入源码或GitHub。
+
 ## 私有统计显示 IP（2.24.0-waiwai.9）
 
 搜索及实际起播记录增加访问 IP，站长页显示并支持按 IP 筛选。旧记录显示“未记录”，不回填。IP 仅取自服务端请求，忽略请求 JSON 中伪造的 IP；使用 node:net 校验 IPv4/IPv6，不保存完整请求头。仅在应用监听回环地址、由单层 ngrok 转发并设置 USAGE_TRUST_PROXY=ngrok 时，取 X-Forwarded-For 最后一项（ngrok 追加的地址），默认不信任转发头。不得用于身份认证或判断具体个人，其他代理拓扑需重新配置取址策略。
